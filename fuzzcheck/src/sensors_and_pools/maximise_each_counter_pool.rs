@@ -239,8 +239,8 @@ mod tests {
     use std::collections::HashMap;
 
     use super::MaximiseEachCounterPool;
-    use crate::traits::{CompatibleWithObservations, Pool};
     use crate::PoolStorageIndex;
+    use crate::traits::{CompatibleWithObservations, Pool};
 
     #[test]
     fn test_basic_pool_1() {

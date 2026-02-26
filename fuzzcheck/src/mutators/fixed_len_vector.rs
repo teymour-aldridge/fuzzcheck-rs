@@ -5,7 +5,7 @@ use std::marker::PhantomData;
 use fastrand::Rng;
 
 use super::CrossoverStep;
-use crate::{Mutator, CROSSOVER_RATE};
+use crate::{CROSSOVER_RATE, Mutator};
 
 /// A mutator for vectors of a specific length
 ///
@@ -494,8 +494,8 @@ impl<T: Clone + 'static, M: Mutator<T>> Mutator<Vec<T>> for FixedLenVecMutator<T
 #[cfg(test)]
 mod tests {
     use super::FixedLenVecMutator;
-    use crate::mutators::integer::U8Mutator;
     use crate::Mutator;
+    use crate::mutators::integer::U8Mutator;
     #[test]
     #[coverage(off)]
     fn test_constrained_length_mutator() {

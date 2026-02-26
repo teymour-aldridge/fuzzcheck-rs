@@ -3,20 +3,20 @@ use serde::{Deserialize, Serialize};
 
 #[cfg_attr(fuzzing, derive(fuzzcheck::DefaultMutator))]
 #[derive(Clone, Serialize, Deserialize)]
-struct SampleStruct<T, U> {
+pub struct SampleStruct<T, U> {
     x: T,
     y: U,
 }
 
 #[cfg_attr(fuzzing, derive(fuzzcheck::DefaultMutator))]
 #[derive(Clone, Serialize, Deserialize)]
-enum SampleEnum {
+pub enum SampleEnum {
     A(u16),
     B,
     C { x: bool, y: bool },
 }
 
-fn should_not_crash(xs: &[SampleStruct<u8, SampleEnum>]) {
+pub fn run_test(xs: &[SampleStruct<u8, SampleEnum>]) {
     if xs.len() == 3
         && xs[0].x == 100
         && matches!(xs[0].y, SampleEnum::C { x: false, y: true })
@@ -36,7 +36,7 @@ fn should_not_crash(xs: &[SampleStruct<u8, SampleEnum>]) {
 mod tests {
     #[test]
     fn fuzz() {
-        let result = fuzzcheck::fuzz_test(super::should_not_crash) // the test function to fuzz
+        let result = fuzzcheck::fuzz_test(super::run_test) // the test function to fuzz
             .default_mutator() // the mutator to generate values of &[SampleStruct<u8, SampleEnum>]
             .serde_serializer() // save the test cases to the file system using serde
             .default_sensor_and_pool() // gather observations using the default sensor (i.e. recording code coverage)

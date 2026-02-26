@@ -128,11 +128,7 @@ where
                 #[coverage(off)]
                 |m| {
                     let cplx = m.global_search_space_complexity();
-                    if cplx == 0. {
-                        complexity_from_choice
-                    } else {
-                        cplx
-                    }
+                    if cplx == 0. { complexity_from_choice } else { cplx }
                 },
             )
             .max_by(
@@ -216,11 +212,7 @@ where
                 });
             }
         }
-        if caches.is_empty() {
-            None
-        } else {
-            Some(caches)
-        }
+        if caches.is_empty() { None } else { Some(caches) }
     }
 
     #[doc(hidden)]

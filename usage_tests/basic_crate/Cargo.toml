@@ -5,6 +5,6 @@ edition = "2024"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
-[target.'cfg(fuzzing)'.dev-dependencies]
+[dependencies]
 fuzzcheck = { path = "../../fuzzcheck" }
 serde = { version = "1.0", features = ["derive"] }

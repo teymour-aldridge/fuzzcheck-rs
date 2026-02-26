@@ -5,6 +5,8 @@ members = [
     "cargo-fuzzcheck",
     "fuzzcheck",
     "fuzzcheck_mutators_derive",
+    "usage_tests/json",
+    "usage_tests/basic_crate"
 ]
 
 exclude = [

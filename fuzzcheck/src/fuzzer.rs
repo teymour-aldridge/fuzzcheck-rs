@@ -1,9 +1,9 @@
 use std::any::{Any, TypeId};
 use std::borrow::Borrow;
-use std::collections::hash_map::DefaultHasher;
 use std::collections::HashMap;
+use std::collections::hash_map::DefaultHasher;
 use std::hash::{Hash, Hasher};
-use std::panic::{catch_unwind, AssertUnwindSafe};
+use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::process::exit;
 use std::result::Result;
 
@@ -13,7 +13,7 @@ use libc::{SIGABRT, SIGALRM, SIGBUS, SIGFPE, SIGINT, SIGSEGV, SIGTERM, SIGTRAP};
 
 use crate::data_structures::RcSlab;
 use crate::sensors_and_pools::{
-    AndSensorAndPool, NoopSensor, TestFailure, TestFailurePool, TestFailureSensor, UnitPool, TEST_FAILURE,
+    AndSensorAndPool, NoopSensor, TEST_FAILURE, TestFailure, TestFailurePool, TestFailureSensor, UnitPool,
 };
 use crate::signals_handler::set_signal_handlers;
 use crate::subvalue_provider::{CrossoverSubValueProvider, Generation, SubValueProviderId};
@@ -273,14 +273,16 @@ where
         }
     }
     #[coverage(off)]
-    unsafe fn set_up_signal_handler(&mut self) { unsafe {
-        let ptr = self as *mut Self;
-        let (stack_ptr, stack_size) = set_signal_handlers(
-            #[coverage(off)]
-            move |sig| (*ptr).receive_signal(sig),
-        );
-        self.signal_handler_alt_stack = Some((stack_ptr, stack_size));
-    }}
+    unsafe fn set_up_signal_handler(&mut self) {
+        unsafe {
+            let ptr = self as *mut Self;
+            let (stack_ptr, stack_size) = set_signal_handlers(
+                #[coverage(off)]
+                move |sig| (*ptr).receive_signal(sig),
+            );
+            self.signal_handler_alt_stack = Some((stack_ptr, stack_size));
+        }
+    }
 }
 
 pub struct Fuzzer<T, M>

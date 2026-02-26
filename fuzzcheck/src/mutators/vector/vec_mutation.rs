@@ -1,12 +1,12 @@
 use super::crossover_insert_slice::CrossoverInsertSlice;
 use super::crossover_replace_element::CrossoverReplaceElement;
 use super::{
-    arbitrary, copy_element, crossover_insert_slice, crossover_replace_element, insert_element, insert_many_elements,
-    mutate_element, only_choose_length, remove, remove_and_insert_element, swap_elements, VecMutator,
+    VecMutator, arbitrary, copy_element, crossover_insert_slice, crossover_replace_element, insert_element,
+    insert_many_elements, mutate_element, only_choose_length, remove, remove_and_insert_element, swap_elements,
 };
+use crate::Mutator;
 use crate::mutators::mutations::{Mutation, NoMutation, RevertMutation};
 use crate::mutators::vose_alias::VoseAlias;
-use crate::Mutator;
 
 pub struct WeightedMutation<M> {
     mutation: M,
@@ -387,8 +387,8 @@ impl Default for VectorMutation {
                 },
                 WeightedMutation {
                     mutation: InnerVectorMutation::Arbitrary(arbitrary::Arbitrary),
-                    random_weight: 1.,
-                    ordered_weight: 1.,
+                    random_weight: 10.,
+                    ordered_weight: 10.,
                 },
                 WeightedMutation {
                     mutation: InnerVectorMutation::Remove(remove::Remove),
